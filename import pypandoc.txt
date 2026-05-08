@@ -1,0 +1,195 @@
+import pypandoc
+
+flutter_code = r'''
+// PetPro Full Multi-Screen Flutter App
+// GitHub-ready version
+// Save this file as: lib/main.dart
+// Create a standard Flutter project and replace main.dart with this code.
+// Recommended pubspec dependencies:
+// cupertino_icons: ^1.0.8
+
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const PetProApp());
+}
+
+class PetProApp extends StatelessWidget {
+  const PetProApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: 'PetPro',
+      theme: ThemeData(
+        scaffoldBackgroundColor: const Color(0xFFF8F2E7),
+        useMaterial3: true,
+      ),
+      home: const MainNavigation(),
+    );
+  }
+}
+
+class MainNavigation extends StatefulWidget {
+  const MainNavigation({super.key});
+
+  @override
+  State<MainNavigation> createState() => _MainNavigationState();
+}
+
+class _MainNavigationState extends State<MainNavigation> {
+  int currentIndex = 0;
+
+  final pages = const [
+    HomeScreen(),
+    DiscoverScreen(),
+    MedicalScreen(),
+    HealthScreen(),
+    ProfileScreen(),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: pages[currentIndex],
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: currentIndex,
+        onDestinationSelected: (index) {
+          setState(() => currentIndex = index);
+        },
+        destinations: const [
+          NavigationDestination(icon: Icon(Icons.home), label: 'Home'),
+          NavigationDestination(icon: Icon(Icons.explore), label: 'Discover'),
+          NavigationDestination(icon: Icon(Icons.medical_services), label: 'Medical'),
+          NavigationDestination(icon: Icon(Icons.favorite), label: 'Health'),
+          NavigationDestination(icon: Icon(Icons.person), label: 'Profile'),
+        ],
+      ),
+    );
+  }
+}
+
+class HomeScreen extends StatelessWidget {
+  const HomeScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return SafeArea(
+      child: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          _sectionTitle('Pet Dashboard'),
+          _card('Bella', 'French Bulldog • Healthy', '🐶'),
+          _card('Next Vaccine', 'Rabies booster due in 14 days', '💉'),
+          _card('Movement Alert', 'Normal activity today', '📈'),
+        ],
+      ),
+    );
+  }
+}
+
+class DiscoverScreen extends StatelessWidget {
+  const DiscoverScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return SafeArea(
+      child: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          _sectionTitle('Nearby Community'),
+          _card('Dog Owners Nearby', '12 owners within 3 km', '🐕'),
+          _card('Happy Paws Vet', 'Open now • 0.5 miles away', '🏥'),
+          _card('Pet Events', 'Dog social meetup this weekend', '🎉'),
+        ],
+      ),
+    );
+  }
+}
+
+class MedicalScreen extends StatelessWidget {
+  const MedicalScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return SafeArea(
+      child: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          _sectionTitle('Medical Records'),
+          _card('Vaccinations', 'Rabies, DHPP completed', '💉'),
+          _card('Deworming', 'Last done: 12 April 2026', '🩺'),
+          _card('Tick Check', 'Completed this week', '🕷️'),
+        ],
+      ),
+    );
+  }
+}
+
+class HealthScreen extends StatelessWidget {
+  const HealthScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return SafeArea(
+      child: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          _sectionTitle('Health Analytics'),
+          _card('Daily Activity', '7,245 steps', '🚶'),
+          _card('Sleep Duration', '8h 24m', '😴'),
+          _card('Anomaly Detection', 'No unusual behaviour found', '✅'),
+        ],
+      ),
+    );
+  }
+}
+
+class ProfileScreen extends StatelessWidget {
+  const ProfileScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return SafeArea(
+      child: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          _sectionTitle('Owner Profile'),
+          _card('Tanish', 'Pet owner since 2024', '👤'),
+          _card('Location', 'London, UK', '📍'),
+          _card('Devices', '1 Smart Collar Connected', '📡'),
+        ],
+      ),
+    );
+  }
+}
+
+Widget _sectionTitle(String title) {
+  return Padding(
+    padding: const EdgeInsets.only(bottom: 16),
+    child: Text(
+      title,
+      style: const TextStyle(fontSize: 26, fontWeight: FontWeight.bold),
+    ),
+  );
+}
+
+Widget _card(String title, String subtitle, String emoji) {
+  return Card(
+    margin: const EdgeInsets.only(bottom: 14),
+    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+    child: ListTile(
+      contentPadding: const EdgeInsets.all(16),
+      leading: Text(emoji, style: const TextStyle(fontSize: 28)),
+      title: Text(title, style: const TextStyle(fontWeight: FontWeight.bold)),
+      subtitle: Text(subtitle),
+      trailing: const Icon(Icons.arrow_forward_ios, size: 18),
+    ),
+  );
+}
+'''
+
+output_path = "/mnt/data/PetPro_Flutter_Code.txt"
+pypandoc.convert_text(flutter_code, 'plain', format='md', outputfile=output_path, extra_args=['--standalone'])
+print(f"Saved to {output_path}")
